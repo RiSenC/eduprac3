@@ -21,6 +21,7 @@ import com.example.edu_prac_3.data.local.WorkType
 import com.example.edu_prac_3.util.GradeDate
 import com.example.edu_prac_3.util.GradeAnalytics
 import com.example.edu_prac_3.util.GradeFilter
+import com.example.edu_prac_3.util.GoalCalculator
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -309,17 +310,17 @@ class MainActivity : AppCompatActivity() {
         val calculate = {
             val target = input.text?.toString()?.replace(',', '.')?.toDoubleOrNull()
             when {
-                target == null || GradeAnalytics.target(grades, target) is GradeAnalytics.TargetResult.InvalidTarget -> result.text = getString(R.string.error_target_range)
+                target == null || GoalCalculator.calculate(grades, target) is GoalCalculator.Result.InvalidTarget -> result.text = getString(R.string.error_target_range)
                 grades.isEmpty() -> result.text = getString(R.string.goal_no_data)
                 else -> {
                     prefs.edit().putString("goal_target", target.toString()).apply()
-                    result.text = when (val outcome = GradeAnalytics.target(grades, target)) {
-                        GradeAnalytics.TargetResult.InvalidTarget -> getString(R.string.error_target_range)
-                        GradeAnalytics.TargetResult.NoGrades -> getString(R.string.goal_no_data)
-                        is GradeAnalytics.TargetResult.AlreadyReached -> getString(R.string.goal_already_done) + "\n" + getString(R.string.goal_already_done_message)
-                        is GradeAnalytics.TargetResult.Unreachable -> getString(R.string.goal_unreachable) + "\n" + getString(R.string.goal_unreachable_message, fmt(target), fmt(outcome.bestAverage))
-                        is GradeAnalytics.TargetResult.MinimumSufficient -> "Для достижения цели достаточно оценки 2.\n" + getString(R.string.goal_after, fmt(outcome.averageAfterTwo))
-                        is GradeAnalytics.TargetResult.Required -> getString(R.string.goal_required_label) + "\n${outcome.grade}\n" + getString(R.string.goal_after, fmt(outcome.averageAfter))
+                    result.text = when (val outcome = GoalCalculator.calculate(grades, target)) {
+                        GoalCalculator.Result.InvalidTarget -> getString(R.string.error_target_range)
+                        GoalCalculator.Result.NoGrades -> getString(R.string.goal_no_data)
+                        is GoalCalculator.Result.AlreadyReached -> getString(R.string.goal_already_done) + "\n" + getString(R.string.goal_already_done_message)
+                        is GoalCalculator.Result.Unreachable -> getString(R.string.goal_unreachable) + "\n" + getString(R.string.goal_unreachable_message, fmt(target), fmt(outcome.bestAverage))
+                        is GoalCalculator.Result.MinimumSufficient -> "Для достижения цели достаточно оценки 2.\n" + getString(R.string.goal_after, fmt(outcome.averageAfterTwo))
+                        is GoalCalculator.Result.Required -> getString(R.string.goal_required_label) + "\n${outcome.grade}\n" + getString(R.string.goal_after, fmt(outcome.averageAfter))
                     }
                 }
             }
