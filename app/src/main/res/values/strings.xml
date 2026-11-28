@@ -1,3 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">edu-prac-3</string>
+    <string name="app_name">Личный кабинет</string>
+
+    <!-- Навигация -->
+    <string name="nav_home">Главная</string>
+    <string name="nav_disciplines">Дисциплины</string>
+    <string name="nav_dynamics">Динамика</string>
+    <string name="nav_goal">Цель</string>
+
+    <!-- Заголовки экранов -->
+    <string name="title_home">Главная</string>
+    <string name="title_disciplines">Дисциплины</string>
+    <string name="title_journal">Журнал оценок</string>
+    <string name="title_add_grade">Добавление оценки</string>
+    <string name="title_edit_grade">Редактирование оценки</string>
+    <string name="title_dynamics">Динамика</string>
+    <string name="title_goal">Калькулятор цели</string>
+
+    <!-- Главный экран -->
+    <string name="label_performance">Успеваемость</string>
+    <string name="label_overall_avg">Среднее по всем оценкам</string>
+    <string name="label_average_unweighted">Среднее арифметическое · без весов</string>
+    <string name="label_grades_total">Оценок: %1$d</string>
+    <string name="section_my_disciplines">Мои дисциплины</string>
+    <string name="label_average">Средний балл</string>
+    <string name="label_low_grade">Требует внимания</string>
+    <string name="label_no_average">—</string>
+
+    <!-- Список дисциплин -->
+    <string name="btn_add_discipline">Добавить дисциплину</string>
+    <string name="label_teacher_unknown">Преподаватель не указан</string>
+    <string name="empty_disciplines_title">Дисциплин пока нет</string>
+    <string name="empty_disciplines_hint">Добавьте первую дисциплину, чтобы начать вести журнал</string>
+
+    <!-- Журнал оценок -->
+    <string name="btn_add_grade">Добавить оценку</string>
+    <string name="label_period_average">Средний балл за период</string>
+    <string name="label_journal_subtitle">%1$d %2$s · %3$s</string>
+    <string name="chip_work_type">Тип работы</string>
+    <string name="chip_period">Период</string>
+    <string name="chip_sort">Сортировка</string>
+    <string name="empty_grades_title">Оценок пока нет</string>
+    <string name="empty_grades_hint">Добавьте первую оценку, чтобы увидеть средний балл</string>
+    <string name="empty_filtered_grades">По выбранным фильтрам оценок нет</string>
+    <string name="empty_filtered_hint">Измените период или выберите другой тип работы</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_delete">Удалить</string>
+
+    <!-- Форма оценки -->
+    <string name="form_subtitle_new">Новая запись в журнале</string>
+    <string name="form_subtitle_edit">Изменение существующей записи</string>
+    <string name="field_discipline">Дисциплина</string>
+    <string name="field_grade">Оценка</string>
+    <string name="field_date">Дата</string>
+    <string name="field_work_type">Тип работы</string>
+    <string name="field_comment">Комментарий</string>
+    <string name="hint_grade_range">Допустимый диапазон: 2–5</string>
+    <string name="note_no_weights">Оценка учитывается без весовых коэффициентов</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="error_grade_range">Оценка должна быть целым числом от 2 до 5</string>
+    <string name="error_date_invalid">Укажите дату в формате дд.мм.гггг</string>
+    <string name="error_discipline_required">Выберите дисциплину</string>
+    <string name="error_name_required">Название не может быть пустым</string>
+    <string name="error_name_short">Название слишком короткое</string>
+    <string name="grade_saved">Оценка сохранена</string>
+    <string name="grade_updated">Изменения сохранены</string>
+
+    <!-- Дисциплина: добавление и удаление -->
+    <string name="dialog_add_discipline_title">Новая дисциплина</string>
+    <string name="field_discipline_name">Название</string>
+    <string name="field_teacher">Преподаватель (необязательно)</string>
+    <string name="delete_discipline_title">Удалить дисциплину?</string>
+    <string name="delete_discipline_message">Дисциплина «%1$s» и %2$d %3$s будут удалены без возможности отмены</string>
+    <string name="delete_discipline_empty_message">Дисциплина «%1$s» будет удалена</string>
+    <string name="delete_grade_title">Удалить оценку?</string>
+    <string name="delete_grade_message">Оценка %1$d от %2$s будет удалена</string>
+    <string name="action_delete_confirm">Удалить</string>
+
+    <!-- Фильтры и сортировка -->
+    <string name="filter_all_types">Все типы</string>
+    <string name="filter_period_all">Весь период</string>
+    <string name="filter_period_custom">Выбрать период…</string>
+    <string name="filter_period_reset">Сбросить период</string>
+    <string name="sort_date_desc">По дате: сначала новые</string>
+    <string name="sort_date_asc">По дате: сначала старые</string>
+    <string name="sort_value_desc">По оценке: сначала высокие</string>
+    <string name="sort_value_asc">По оценке: сначала низкие</string>
+    <string name="period_range">%1$s — %2$s</string>
+    <string name="period_whole">весь период</string>
+
+    <!-- Динамика -->
+    <string name="dynamics_subtitle">Средний балл по месяцам</string>
+    <string name="dynamics_empty">Недостаточно данных для динамики</string>
+    <string name="dynamics_month_row">%1$s · %2$d %3$s</string>
+
+    <!-- Калькулятор цели -->
+    <string name="goal_subtitle">Рассчитайте следующую оценку</string>
+    <string name="field_target_avg">Желаемый средний балл</string>
+    <string name="goal_current_data">Текущие данные</string>
+    <string name="stat_average">Средний</string>
+    <string name="stat_total">Всего</string>
+    <string name="stat_sum">Сумма</string>
+    <string name="goal_required_label">Требуемая следующая оценка:</string>
+    <string name="goal_after">Средний после неё — %1$s</string>
+    <string name="goal_unreachable">Цель недостижима</string>
+    <string name="goal_unreachable_message">Даже 5 не даст %1$s, максимум — %2$s</string>
+    <string name="goal_already_done">Цель уже достигнута</string>
+    <string name="goal_already_done_message">Цель уже достигнута. После добавления оценки средний балл пересчитается.</string>
+    <string name="goal_no_data">Пока нет оценок для расчёта</string>
+    <string name="error_target_range">Введите число от 2 до 5</string>
+
+    <!-- Ошибки -->
+    <string name="error_duplicate_discipline">Такая дисциплина уже есть</string>
+    <string name="error_generic">Не удалось сохранить изменения</string>
+    <string name="error_no_grades_for_period">За выбранный период оценок нет</string>
+
+    <string name="cd_back">Назад</string>
+    <string name="cd_edit">Изменить оценку</string>
+    <string name="cd_delete">Удалить</string>
 </resources>

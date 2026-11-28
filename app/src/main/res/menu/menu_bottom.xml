@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/tab_home"
+        android:icon="@drawable/ic_home"
+        android:title="@string/nav_home" />
+    <item
+        android:id="@+id/tab_disciplines"
+        android:icon="@drawable/ic_disciplines"
+        android:title="@string/nav_disciplines" />
+    <item
+        android:id="@+id/tab_dynamics"
+        android:icon="@drawable/ic_dynamics"
+        android:title="@string/nav_dynamics" />
+    <item
+        android:id="@+id/tab_goal"
+        android:icon="@drawable/ic_goal"
+        android:title="@string/nav_goal" />
+</menu>
