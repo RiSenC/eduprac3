@@ -2,4 +2,25 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Палитра из макета (светлая тема) -->
+    <color name="primary">#53689A</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#ADC3FE</color>
+    <color name="on_primary_container">#10203F</color>
+    <color name="secondary">#7686AD</color>
+    <color name="surface">#FAF8FF</color>
+    <color name="surface_variant">#F4F3FA</color>
+    <color name="on_surface">#1A1B21</color>
+    <color name="on_surface_variant">#5C5C68</color>
+    <color name="outline">#C9C8D2</color>
+    <color name="error">#B3261E</color>
+    <color name="error_container">#F9DEDC</color>
+    <color name="on_error_container">#410E0B</color>
+
+    <!-- Оценки: 4-5 синие, 2-3 розовые (как в макете) -->
+    <color name="grade_high_bg">#C7D4F7</color>
+    <color name="grade_high_text">#1F2F57</color>
+    <color name="grade_low_bg">#F9DEDC</color>
+    <color name="grade_low_text">#B3261E</color>
 </resources>

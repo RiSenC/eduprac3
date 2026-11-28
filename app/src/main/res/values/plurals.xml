@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="disciplines_count">
+        <item quantity="one">%1$d дисциплина</item>
+        <item quantity="few">%1$d дисциплины</item>
+        <item quantity="many">%1$d дисциплин</item>
+        <item quantity="other">%1$d дисциплины</item>
+    </plurals>
+
+    <plurals name="grades_count">
+        <item quantity="one">%1$d оценка</item>
+        <item quantity="few">%1$d оценки</item>
+        <item quantity="many">%1$d оценок</item>
+        <item quantity="other">%1$d оценки</item>
+    </plurals>
+</resources>

@@ -8,6 +8,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CompletableDeferred
 
 /**
  * Класс приложения: держит единственные экземпляры базы и репозитория
@@ -21,11 +22,14 @@ class GradeBookApp : Application() {
     val database: AppDatabase by lazy { AppDatabase.get(this) }
 
     val repository: GradeBookRepository by lazy { GradeBookRepository(database) }
+    val ready = CompletableDeferred<Unit>()
 
     override fun onCreate() {
         super.onCreate()
         applicationScope.launch {
-            DemoData.seedIfEmpty(database)
+            runCatching { DemoData.seedIfEmpty(database) }
+                .onSuccess { ready.complete(Unit) }
+                .onFailure { ready.completeExceptionally(it) }
         }
     }
 }
