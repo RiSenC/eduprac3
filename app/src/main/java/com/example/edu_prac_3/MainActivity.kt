@@ -19,6 +19,8 @@ import com.example.edu_prac_3.data.local.Discipline
 import com.example.edu_prac_3.data.local.Grade
 import com.example.edu_prac_3.data.local.WorkType
 import com.example.edu_prac_3.util.GradeDate
+import com.example.edu_prac_3.util.GradeAnalytics
+import com.example.edu_prac_3.util.GradeFilter
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
@@ -218,16 +220,7 @@ class MainActivity : AppCompatActivity() {
     private fun loadJournal() = lifecycleScope.launch {
         val discipline = selectedDiscipline ?: run { show(Page.DISCIPLINES); return@launch }
         val all = repo.getGrades(discipline.id)
-        val filtered = all.filter { grade ->
-            (filterType == null || grade.workType == filterType) &&
-                (filterFrom == null || grade.date >= filterFrom!!) &&
-                (filterTo == null || grade.date <= filterTo!!)
-        }.let { list -> when (sortMode) {
-            1 -> list.sortedBy { it.date }
-            2 -> list.sortedByDescending { it.value }
-            3 -> list.sortedBy { it.value }
-            else -> list.sortedByDescending { it.date }
-        } }
+        val filtered = GradeFilter.apply(all, filterType, filterFrom, filterTo, sortMode)
         val avg = filtered.takeIf { it.isNotEmpty() }?.map { it.value }?.average()
         body.addView(card({
             horizontal {
@@ -268,22 +261,22 @@ class MainActivity : AppCompatActivity() {
     private fun loadDynamics() = lifecycleScope.launch {
         label(getString(R.string.dynamics_subtitle), 16f, R.color.on_surface_variant, bottom = 10)
         val grades = repo.getGradesByPeriod("0001-01-01", "9999-12-31")
-        val monthly = grades.groupBy { it.date.take(7) }.toSortedMap()
+        val monthly = GradeAnalytics.monthlyAverages(grades)
         if (monthly.isEmpty()) emptyState(getString(R.string.dynamics_empty), "Добавьте оценки, чтобы увидеть динамику")
-        monthly.forEach { (month, values) ->
-            val parts = month.split('-')
-            val monthName = runCatching { java.text.DateFormatSymbols(Locale.forLanguageTag("ru-RU")).months[parts[1].toInt() - 1] }.getOrDefault(month)
+        monthly.forEach { month ->
+            val parts = month.month.split('-')
+            val monthName = runCatching { java.text.DateFormatSymbols(Locale.forLanguageTag("ru-RU")).months[parts[1].toInt() - 1] }.getOrDefault(month.month)
             body.addView(card({
                 horizontal {
                     label("${monthName.replaceFirstChar { it.uppercase() }} ${parts[0]}", 15f, R.color.on_surface, true, weight = 1f)
-                    label(fmt(values.map { it.value }.average()), 22f, R.color.primary, true)
+                    label(fmt(month.average), 22f, R.color.primary, true)
                 }
-                label("${values.size} оценки · среднее арифметическое", 13f, R.color.on_surface_variant)
+                label("${month.count} оценки · среднее арифметическое", 13f, R.color.on_surface_variant)
                 val bar = View(this@MainActivity).apply {
                     setBackgroundColor(color(R.color.primary))
                     minimumHeight = dp(8)
                 }
-                val holder = LinearLayout(this@MainActivity).apply { setBackgroundColor(color(R.color.surface_variant)); addView(bar, LinearLayout.LayoutParams((dp(260) * values.map { it.value }.average() / 5).toInt().coerceAtLeast(dp(18)), dp(8))) }
+                val holder = LinearLayout(this@MainActivity).apply { setBackgroundColor(color(R.color.surface_variant)); addView(bar, LinearLayout.LayoutParams((dp(260) * month.average / 5).toInt().coerceAtLeast(dp(18)), dp(8))) }
                 addView(holder, margin(0, 8, 0, 0))
             }), margin(0, 4, 0, 4))
         }
@@ -301,7 +294,7 @@ class MainActivity : AppCompatActivity() {
             setBackgroundResource(android.R.drawable.edit_text)
         }
         body.addView(input, margin(0, 4, 0, 12))
-        val average = grades.takeIf { it.isNotEmpty() }?.map { it.value }?.average()
+        val average = GradeAnalytics.average(grades.map { it.value })
         val sum = grades.sumOf { it.value }
         label(getString(R.string.goal_current_data), 16f, R.color.on_surface, true, bottom = 8)
         body.addView(card({
@@ -316,20 +309,17 @@ class MainActivity : AppCompatActivity() {
         val calculate = {
             val target = input.text?.toString()?.replace(',', '.')?.toDoubleOrNull()
             when {
-                target == null || target !in 2.0..5.0 -> result.text = getString(R.string.error_target_range)
+                target == null || GradeAnalytics.target(grades, target) is GradeAnalytics.TargetResult.InvalidTarget -> result.text = getString(R.string.error_target_range)
                 grades.isEmpty() -> result.text = getString(R.string.goal_no_data)
                 else -> {
                     prefs.edit().putString("goal_target", target.toString()).apply()
-                    val currentAverage = average ?: 0.0
-                    val required = target * (grades.size + 1) - sum
-                    result.text = when {
-                        currentAverage >= target -> getString(R.string.goal_already_done) + "\n" + getString(R.string.goal_already_done_message)
-                        required > 5.0 -> getString(R.string.goal_unreachable) + "\n" + getString(R.string.goal_unreachable_message, fmt(target), fmt((sum + 5.0) / grades.size))
-                        required < 2.0 -> "Для достижения цели достаточно оценки 2.\n" + getString(R.string.goal_after, fmt((sum + 2.0) / (grades.size + 1)))
-                        else -> {
-                            val next = kotlin.math.ceil(required).toInt()
-                            getString(R.string.goal_required_label) + "\n$next\n" + getString(R.string.goal_after, fmt((sum + next).toDouble() / (grades.size + 1)))
-                        }
+                    result.text = when (val outcome = GradeAnalytics.target(grades, target)) {
+                        GradeAnalytics.TargetResult.InvalidTarget -> getString(R.string.error_target_range)
+                        GradeAnalytics.TargetResult.NoGrades -> getString(R.string.goal_no_data)
+                        is GradeAnalytics.TargetResult.AlreadyReached -> getString(R.string.goal_already_done) + "\n" + getString(R.string.goal_already_done_message)
+                        is GradeAnalytics.TargetResult.Unreachable -> getString(R.string.goal_unreachable) + "\n" + getString(R.string.goal_unreachable_message, fmt(target), fmt(outcome.bestAverage))
+                        is GradeAnalytics.TargetResult.MinimumSufficient -> "Для достижения цели достаточно оценки 2.\n" + getString(R.string.goal_after, fmt(outcome.averageAfterTwo))
+                        is GradeAnalytics.TargetResult.Required -> getString(R.string.goal_required_label) + "\n${outcome.grade}\n" + getString(R.string.goal_after, fmt(outcome.averageAfter))
                     }
                 }
             }
