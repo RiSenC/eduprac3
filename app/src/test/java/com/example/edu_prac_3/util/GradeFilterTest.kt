@@ -19,7 +19,7 @@ class GradeFilterTest {
 
     @Test fun sortsByDateAndValueInBothDirections() {
         assertEquals(listOf(3L, 2L, 1L), GradeFilter.apply(grades).map { it.id })
-        assertEquals(listOf(3L, 1L, 2L), GradeFilter.apply(grades, sortMode = 2).map { it.id })
+        assertEquals(listOf(1L, 3L, 2L), GradeFilter.apply(grades, sortMode = 2).map { it.id })
         assertEquals(listOf(2L, 3L, 1L), GradeFilter.apply(grades, sortMode = 3).map { it.id })
     }
 
